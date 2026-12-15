@@ -9,6 +9,8 @@
     text: [(b) => b.html, (b) => `<div class="prose">${b.html}</div>`, ["Text"]],
     figure: [(b) => b.src, figure, ["Figure"]],
     video: [(b) => b.src, (b) => `<figure><video src="${b.src}" ${b.poster ? `poster="${b.poster}"` : ""} controls muted loop playsinline></video>${media(b)}</figure>`, ["Video"]],
+    pair: [(b) => b.policy, (b) => `<figure class="pair">${b.title ? `<h3>${b.title}</h3>` : ""}<div class="two">${["policy", "expert"].map((w) => `<div class="clip"><video src="${b[w]}.mp4" poster="${b[w]}.jpg" aria-label="${w === "policy" ? "Policy: fails" : "Expert: succeeds"}" muted loop playsinline controls preload="none"></video><span class="${w}">${w === "policy" ? "Policy fails" : "Expert succeeds"}</span></div>`).join("")}</div>${media(b)}</figure>`, ["Policy video", "Expert video"]],
+    quote: [(b) => b.text, (b) => `<blockquote>${b.text}</blockquote>`, ["Quote"]],
     gallery: [(b) => b.items.length, (b) => `<div class="grid">${b.items.map(figure).join("")}</div>`, ["Figure", "Figure"]],
     logos: [(b) => b.items.length, (b) => `<div class="logos">${b.items.map((l) => `<img src="${l.src}" alt="${l.alt}">`).join("")}</div>`, ["Logos"]],
     stats: [(b) => b.items.length, (b) => `<dl class="grid">${b.items.map((s) => `<div class="stat"><dd>${s.value}</dd><dt>${s.label}</dt></div>`).join("")}</dl>`, ["Key number", "Key number", "Key number"]],
@@ -27,24 +29,34 @@
   const sections = SITE.sections
     .map((s) => ({ ...s, body: s.blocks.map(block).join("") }))
     .filter((s) => s.body);
-  const links = SITE.links.filter((l) => l.url || SITE.draft);
   const line = (text, cls, hint) =>
     text ? `<p class="${cls}">${text}</p>` : SITE.draft ? `<p class="${cls} empty">${hint}</p>` : "";
 
   document.title = SITE.title;
-  $("nav").innerHTML = `<a class="home" href="#">${SITE.title}</a>
+  $("nav").innerHTML = `<a class="home" href="#"><img src="assets/media/icon.svg" alt="" width="28" height="28">${SITE.title}</a>
     <div class="links">${sections.map((s) => `<a href="#${s.id}">${s.title}</a>`).join("")}</div>
     <button id="theme" type="button">Theme</button>`;
   $("hero").innerHTML = `<div class="intro"><h1>${SITE.title}</h1>
     ${line(SITE.subtitle, "subtitle", "One-sentence summary")}
     <p class="authors">${SITE.authors.map((a) => `<a href="${a.url}">${a.name}</a>`).join(", ")}</p>
     ${line(SITE.affiliation, "affiliation", "Affiliation")}
-    <p class="buttons">${links.map((l) => (l.url ? `<a class="button" href="${l.url}">${l.label}</a>` : `<span class="button empty">${l.label}</span>`)).join("")}</p></div>
+    <p class="buttons">${SITE.links.map((l) => (l.url ? `<a class="button" href="${l.url}">${l.label}</a>` : `<span class="button empty">${l.label}: coming soon</span>`)).join("")}</p></div>
     ${block(SITE.hero)}`;
   $("sections").innerHTML = sections
     .map((s) => `<section id="${s.id}"><div class="wrap"><h2>${s.title}</h2><div class="blocks">${s.body}</div></div></section>`)
     .join("");
   $("footer").innerHTML = SITE.authors.map((a) => `<a href="${a.url}">${a.name}</a>`).join(", ");
+
+  // Both clips of a pair start together, and play only while on screen.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const seen = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) =>
+      target.querySelectorAll("video").forEach((v) => {
+        if (!isIntersecting) return v.pause();
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      })), { threshold: 0.25 });
+    document.querySelectorAll(".pair").forEach((p) => seen.observe(p));
+  }
 
   const root = document.documentElement;
   let saved = null;

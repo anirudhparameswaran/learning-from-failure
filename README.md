@@ -17,14 +17,19 @@ attempt can be restored exactly and replayed differently. For each failure, that
 
 - **When did it become unavoidable?** The *point of no return* is the last moment from which an expert controller can
   still complete the task.
-- **Why did it happen?** The *cause* is the smallest single correction at that moment that turns the failure into a
-  success. It is verified by replaying the attempt with the correction applied.
+- **Why did it happen?** Attributing failures to a verified cause: coming soon.
 
-Expert recoveries that start just before the point of no return are then used to fine-tune the policy. The central
-question is whether this targeted data improves a policy more than the same amount of additional clean demonstrations
-or of corrections collected at arbitrary moments.
+Expert recoveries are recorded from different moments of the failed attempts and used to fine-tune the policy. The
+central question is when an expert should step in: just before the point of no return, at an arbitrary moment, or from
+the start.
 
 The work uses a simulated Franka Panda arm on a pick-and-place task.
+
+[Watch the demo clips](https://anirudhparameswaran.github.io/learning-from-failure/#demo)
+
+## Results
+
+Coming soon.
 
 ## Affiliation
 
