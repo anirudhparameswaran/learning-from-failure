@@ -45,6 +45,8 @@ h3 { font-size: 17px; }
 .prose > * + * { margin-top: 1em; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 20px; padding: 0; }
 img, video { display: block; width: 100%; border-radius: 8px; }
+.logos { display: grid; grid-template-columns: 3fr 5fr 5fr; gap: clamp(24px, 5vw, 64px); align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: clamp(20px, 3vw, 36px); }
+.logos img { max-width: 360px; border-radius: 0; margin-inline: auto; }
 figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
 .stat dd { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
 .stat { display: flex; flex-direction: column; }
@@ -64,5 +66,7 @@ footer { border-top: 1px solid var(--border); padding-block: 28px; font-size: 14
 @media (max-width: 760px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
   .links { display: none; }
+  .logos { grid-template-columns: minmax(0, 1fr); }
+  .logos img { max-width: 240px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

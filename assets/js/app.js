@@ -10,6 +10,7 @@
     figure: [(b) => b.src, figure, ["Figure"]],
     video: [(b) => b.src, (b) => `<figure><video src="${b.src}" ${b.poster ? `poster="${b.poster}"` : ""} controls muted loop playsinline></video>${media(b)}</figure>`, ["Video"]],
     gallery: [(b) => b.items.length, (b) => `<div class="grid">${b.items.map(figure).join("")}</div>`, ["Figure", "Figure"]],
+    logos: [(b) => b.items.length, (b) => `<div class="logos">${b.items.map((l) => `<img src="${l.src}" alt="${l.alt}">`).join("")}</div>`, ["Logos"]],
     stats: [(b) => b.items.length, (b) => `<dl class="grid">${b.items.map((s) => `<div class="stat"><dd>${s.value}</dd><dt>${s.label}</dt></div>`).join("")}</dl>`, ["Key number", "Key number", "Key number"]],
     steps: [(b) => b.items.length, (b) => `<ol class="grid">${b.items.map((s) => `<li class="step"><h3>${s.title}</h3><p>${s.html}</p></li>`).join("")}</ol>`, ["Step", "Step", "Step", "Step"]],
     table: [(b) => b.rows.length, (b) => `<figure><div class="scroll"><table><thead><tr>${b.head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${media(b)}</figure>`, ["Table"]],
