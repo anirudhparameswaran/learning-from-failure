@@ -8,22 +8,28 @@ Thesis by [Anirudh Parameswaran](https://anirudhparameswaran.github.io/) ·
 
 ## About the project
 
-Vision-language-action (VLA) policies learn robot tasks by imitating clean expert demonstrations. They rarely see the
-off-course states that their own mistakes lead to, so they learn little about recovering and fail when conditions
-differ from training.
+**Why it matters.** Vision-language-action (VLA) policies do well on standard benchmarks but break easily: in the
+[LIBERO-Plus](https://arxiv.org/abs/2510.13626) study, success fell from 95% to below 30% under modest changes such as a
+different camera viewpoint. These policies learn mostly from successful demonstrations, so they never see how to get
+back on course after a mistake. Their failed attempts show exactly where they need more data, yet most simulated
+data-collection pipelines throw them away.
 
-This thesis studies how to turn those failures into useful training data. In simulation, any past moment of a failed
-attempt can be restored exactly and replayed differently. For each failure, that makes it possible to ask:
+**Why this approach.** To learn from a failure, you need to know when it could still have been prevented, and have a
+correct way out from there. A simulator can restore a moment of a failed attempt and let an expert controller take over
+from it, as often as needed. Whether a moment could still be saved is tested, not guessed, and a recovery becomes
+training data only if the expert really completes the task.
 
-- **When did it become unavoidable?** The *point of no return* is the last moment from which an expert controller can
-  still complete the task.
-- **Why did it happen?** Attributing failures to a verified cause: coming soon.
+**Research questions**
 
-Expert recoveries are recorded from different moments of the failed attempts and used to fine-tune the policy. The
-central question is when an expert should step in: just before the point of no return, at an arbitrary moment, or from
-the start.
+1. Do expert recoveries from the last possible moment before a failure improve the policy more than recoveries from
+   other moments?
+2. Can a model learn to predict when a failure begins and what causes it? (Coming soon.)
 
-The work uses a simulated Franka Panda arm on a pick-and-place task.
+**Setup.** A simulated Franka Panda arm in Isaac Lab puts a banana in a box, controlled by
+[SmolVLA](https://arxiv.org/abs/2506.01844). The policy is trained on simple layouts and fails on harder ones: an
+obstacle, unseen object angles, a narrow box, and all of them combined. The expert then finishes the failed attempts from
+the start, from random moments, or from the last recoverable moment, and the policy is fine-tuned on each set of
+recoveries.
 
 [Watch the demo clips](https://anirudhparameswaran.github.io/learning-from-failure/#demo)
 
