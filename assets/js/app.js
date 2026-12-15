@@ -33,7 +33,7 @@
     text ? `<p class="${cls}">${text}</p>` : SITE.draft ? `<p class="${cls} empty">${hint}</p>` : "";
 
   document.title = SITE.title;
-  $("nav").innerHTML = `<a class="home" href="#"><img src="assets/media/icon.svg" alt="" width="28" height="28">${SITE.title}</a>
+  $("nav").innerHTML = `<a class="home" href="#"><img src="assets/media/icon.svg?v=3" alt="" width="28" height="28">${SITE.title}</a>
     <div class="links">${sections.map((s) => `<a href="#${s.id}">${s.title}</a>`).join("")}</div>
     <button id="theme" type="button">Theme</button>`;
   $("hero").innerHTML = `<div class="intro"><h1>${SITE.title}</h1>
