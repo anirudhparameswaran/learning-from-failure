@@ -17,7 +17,7 @@ const SITE = {
 
   sections: [
     { id: "overview", title: "Overview", blocks: [
-      { type: "text", html: `<p>Vision-language-action (VLA) policies learn robot tasks by imitating clean expert
+      { type: "text", columns: true, html: `<p>Vision-language-action (VLA) policies learn robot tasks by imitating clean expert
         demonstrations. They rarely see the off-course states that their own mistakes lead to, so they learn little
         about recovering from them.</p>
         <p>In simulation, a failed attempt can be rewound to any saved moment and handed to an expert controller. This
@@ -26,12 +26,11 @@ const SITE = {
       { type: "quote", text: "When should an expert step in to teach a robot from its mistakes?" },
     ] },
     { id: "method", title: "How it works", blocks: [
+      { type: "figure", src: "assets/media/pipeline.webp", alt: "Pipeline in three rows. An expert demonstrates on the baseline layout and a nominal policy is fine-tuned on that data. The nominal policy runs on perturbed layouts, giving a failure dataset. Failure states are restored and the expert branches off from them, giving onset and cause labels and recovery data, which is used to fine-tune a robust policy." },
       { type: "steps", items: [
-        { title: "Fail", html: "A policy trained on easy scenes is run on harder ones, and its failures are saved." },
-        { title: "Rewind", html: "The simulator restores earlier moments of each failed attempt." },
-        { title: "Find the point of no return", html: "The expert is tested from these moments to find the last one before the failure from which it still reliably succeeds." },
-        { title: "Take over", html: "The expert finishes the task from a chosen moment, and the recovery is recorded." },
-        { title: "Retrain", html: "The policy is fine-tuned on the recoveries. Different takeover moments are compared." },
+        { title: "Train a nominal policy", html: "An expert demonstrates the task on simple baseline layouts, and the policy is fine-tuned on those demonstrations." },
+        { title: "Collect its failures", html: "The policy runs on perturbed layouts, and its failed attempts are saved." },
+        { title: "Rewind, take over, retrain", html: "Failed attempts are restored in the simulator and the expert finishes them from the start (t=0), from random moments (uniform), or from the last recoverable moment (t*). The policy is fine-tuned on these recoveries." },
       ] },
       { type: "text", html: "<p><strong>Why did it fail?</strong> Attributing each failure to a verified cause: coming soon.</p>" },
     ] },

@@ -2,11 +2,11 @@
 {
   const $ = (id) => document.getElementById(id);
   const media = (b) => (b.caption ? `<figcaption>${b.caption}</figcaption>` : "");
-  const figure = (b) => `<figure><img src="${b.src}" alt="${b.alt || ""}" loading="lazy">${media(b)}</figure>`;
+  const figure = (b) => `<figure><a href="${b.src}" title="Open full size"><img src="${b.src}" alt="${b.alt || ""}" loading="lazy"></a>${media(b)}</figure>`;
 
   // type: [is it filled?, how to draw it, slots to show while it is empty]
   const BLOCKS = {
-    text: [(b) => b.html, (b) => `<div class="prose">${b.html}</div>`, ["Text"]],
+    text: [(b) => b.html, (b) => `<div class="prose${b.columns ? " columns" : ""}">${b.html}</div>`, ["Text"]],
     figure: [(b) => b.src, figure, ["Figure"]],
     video: [(b) => b.src, (b) => `<figure><video src="${b.src}" ${b.poster ? `poster="${b.poster}"` : ""} controls muted loop playsinline></video>${media(b)}</figure>`, ["Video"]],
     pair: [(b) => b.policy, (b) => `<figure class="pair">${b.title ? `<h3>${b.title}</h3>` : ""}<div class="two">${["policy", "expert"].map((w) => `<div class="clip"><video src="${b[w]}.mp4" poster="${b[w]}.jpg" aria-label="${w === "policy" ? "Policy: fails" : "Expert: succeeds"}" muted loop playsinline controls preload="none"></video><span class="${w}">${w === "policy" ? "Policy fails" : "Expert succeeds"}</span></div>`).join("")}</div>${media(b)}</figure>`, ["Policy video", "Expert video"]],
@@ -33,7 +33,7 @@
     text ? `<p class="${cls}">${text}</p>` : SITE.draft ? `<p class="${cls} empty">${hint}</p>` : "";
 
   document.title = SITE.title;
-  $("nav").innerHTML = `<a class="home" href="#"><img src="assets/media/icon.svg?v=3" alt="" width="28" height="28">${SITE.title}</a>
+  $("nav").innerHTML = `<a class="home" href="#"><img src="assets/media/icon.svg?v=4" alt="" width="28" height="28">${SITE.title}</a>
     <div class="links">${sections.map((s) => `<a href="#${s.id}">${s.title}</a>`).join("")}</div>
     <button id="theme" type="button">Theme</button>`;
   $("hero").innerHTML = `<div class="intro"><h1>${SITE.title}</h1>
