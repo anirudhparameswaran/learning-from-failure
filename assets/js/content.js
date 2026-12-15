@@ -17,7 +17,7 @@ const SITE = {
 
   sections: [
     { id: "overview", title: "Overview", blocks: [
-      { type: "text", columns: true, html: `<p>Vision-language-action (VLA) policies learn robot tasks by imitating clean expert
+      { type: "text", html: `<p>Vision-language-action (VLA) policies learn robot tasks by imitating clean expert
         demonstrations. They rarely see the off-course states that their own mistakes lead to, so they learn little
         about recovering from them.</p>
         <p>In simulation, a failed attempt can be rewound to any saved moment and handed to an expert controller. This
